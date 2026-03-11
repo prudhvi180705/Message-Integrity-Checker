@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Message Integrity Checker</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<h1>🔐 Message Integrity Checker</h1>
+
+<p class="subtitle">
+Demonstrating Message Integrity using MD5 and SHA-1 Hashing
+</p>
+
+<div class="container">
+
+<!-- Sender -->
+
+<div class="box">
+
+<h2>Sender</h2>
+
+<label>Enter Message</label>
+<textarea id="senderMessage"></textarea>
+
+<label>Select Algorithm</label>
+
+<div class="algo">
+<label><input type="radio" name="algo" value="md5" checked> MD5</label>
+<label><input type="radio" name="algo" value="sha1"> SHA-1</label>
+</div>
+
+<button onclick="generatePacket()">Generate Packet</button>
+
+<div class="preview">
+<b>Packet Preview</b>
+<p id="packetPreview"></p>
+</div>
+
+<button onclick="sendPacket()">Send To Receiver</button>
+
+</div>
+
+
+<!-- Receiver -->
+
+<div class="receiver-column">
+
+<div class="box receiver-box">
+
+<h2>Receiver</h2>
+
+<label>Received Packet</label>
+<textarea id="receiverPacket"></textarea>
+
+<button onclick="verifyPacket()">Verify Integrity</button>
+
+</div>
+
+
+<!-- RESULT SECTION -->
+
+<div class="cases-container" id="casesContainer" style="display:none">
+
+<h2 id="resultTitle"></h2>
+
+<div class="digest-box">
+
+<div class="digest-card">
+<p class="digest-title">Received Digest</p>
+<p id="receivedMD" class="digest-value"></p>
+</div>
+
+<div class="digest-card">
+<p class="digest-title">Computed Digest</p>
+<p id="computedMD" class="digest-value"></p>
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
